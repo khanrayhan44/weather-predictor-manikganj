@@ -1,0 +1,4 @@
+model,Temperature_MAE,Temperature_RMSE,Temperature_R2,Rainfall_MAE,Rainfall_RMSE,Rainfall_R2
+baseline,0.6864,0.9004,0.9473,4.0865,8.1293,0.1048
+random_forest,0.6686,0.8677,0.951,4.2809,7.8498,0.1653
+hist_gradient_boost,0.6452,0.8467,0.9534,4.2581,7.8024,0.1753
