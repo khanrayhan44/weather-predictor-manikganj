@@ -18,6 +18,232 @@ st.set_page_config(
     layout="centered"
 )
 
+
+# --------------------------------
+# Automatic Day / Night Theme
+# --------------------------------
+
+bd_time = datetime.now(ZoneInfo("Asia/Dhaka"))
+current_hour = bd_time.hour
+
+
+if 6 <= current_hour < 18:
+
+    theme_css = """
+    .stApp {
+        background:
+            radial-gradient(
+                circle at 80% 12%,
+                rgba(255, 238, 160, 0.45),
+                transparent 28%
+            ),
+            linear-gradient(
+                160deg,
+                #70C9F5 0%,
+                #B9E7FF 55%,
+                #F5FAFF 100%
+            );
+        color: #12304A;
+    }
+
+    [data-testid="stHeader"] {
+        background: transparent;
+    }
+
+    [data-testid="stMetric"] {
+        background: rgba(255, 255, 255, 0.65);
+        padding: 18px;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.8);
+    }
+
+    .stButton button {
+        background: #1677C8;
+        color: white;
+        border-radius: 12px;
+        border: none;
+    }
+
+    /* Sun rays */
+    .day-rays {
+        position: fixed;
+        top: 20px;
+        right: 40px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: repeating-conic-gradient(
+            from 0deg,
+            rgba(255, 244, 180, 0.20) 0deg 8deg,
+            transparent 8deg 22deg
+        );
+        filter: blur(12px);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    /* Sun */
+    .day-sun {
+        position: fixed;
+        top: 75px;
+        right: 110px;
+        width: 85px;
+        height: 85px;
+        border-radius: 50%;
+        background: radial-gradient(
+            circle,
+            #FFFDE7 0%,
+            #FFE78A 65%,
+            #FFD45C 100%
+        );
+        box-shadow:
+            0 0 35px rgba(255, 221, 100, 0.8),
+            0 0 85px rgba(255, 221, 100, 0.45);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    /* Fluffy clouds */
+    .day-cloud {
+        position: fixed;
+        top: 190px;
+        left: 8%;
+        width: 130px;
+        height: 35px;
+        background: rgba(255,255,255,0.88);
+        border-radius: 50px;
+        box-shadow: 0 8px 25px rgba(55,120,160,0.10);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .day-cloud::before,
+    .day-cloud::after {
+        content: "";
+        position: absolute;
+        background: rgba(255,255,255,0.94);
+        border-radius: 50%;
+    }
+
+    .day-cloud::before {
+        width: 60px;
+        height: 60px;
+        top: -28px;
+        left: 18px;
+    }
+
+    .day-cloud::after {
+        width: 75px;
+        height: 75px;
+        top: -40px;
+        right: 15px;
+    }
+
+    .day-cloud-two {
+        position: fixed;
+        top: 320px;
+        right: 12%;
+        transform: scale(0.75);
+        opacity: 0.75;
+    }
+    """
+
+    sky_decoration = """
+    <div class="day-rays"></div>
+    <div class="day-sun"></div>
+    <div class="day-cloud"></div>
+    <div class="day-cloud day-cloud-two"></div>
+    """
+
+else:
+
+    theme_css = """
+    .stApp {
+        background:
+            radial-gradient(circle at 80% 12%,
+                rgba(255,255,220,0.12) 0%,
+                transparent 18%),
+            radial-gradient(circle at 20% 20%,
+                rgba(100,150,220,0.12) 0%,
+                transparent 25%),
+            linear-gradient(
+                160deg,
+                #050D20 0%,
+                #0B1B38 50%,
+                #172D4F 100%
+            );
+        color: #F0F5FF;
+    }
+
+    [data-testid="stHeader"] {
+        background: transparent;
+    }
+
+    [data-testid="stMetric"] {
+        background: rgba(255,255,255,0.07);
+        padding: 18px;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.13);
+    }
+
+    .stButton button {
+        background: #477FC2;
+        color: white;
+        border-radius: 12px;
+        border: none;
+    }
+
+    /* Moon */
+    .night-moon {
+        position: fixed;
+        top: 75px;
+        right: 100px;
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        background: #FFF6D5;
+        box-shadow:
+            0 0 25px rgba(255,246,213,0.5),
+            0 0 65px rgba(255,246,213,0.2);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    /* Stars */
+    .night-stars {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-image:
+            radial-gradient(2px 2px at 10% 15%, white 98%, transparent),
+            radial-gradient(1.5px 1.5px at 25% 35%, white 98%, transparent),
+            radial-gradient(2px 2px at 45% 12%, white 98%, transparent),
+            radial-gradient(1px 1px at 60% 25%, white 98%, transparent),
+            radial-gradient(2px 2px at 75% 40%, white 98%, transparent),
+            radial-gradient(1.5px 1.5px at 90% 18%, white 98%, transparent),
+            radial-gradient(1px 1px at 35% 65%, white 98%, transparent),
+            radial-gradient(2px 2px at 85% 70%, white 98%, transparent);
+        opacity: 0.75;
+    }
+    """
+
+    st.markdown(
+        '<div class="night-moon"></div>'
+        '<div class="night-stars"></div>',
+        unsafe_allow_html=True
+    )
+
+
+st.markdown(
+    "<style>" + theme_css + "</style>",
+    unsafe_allow_html=True
+)
+
+if current_hour >= 6 and current_hour < 18:
+    st.markdown(sky_decoration, unsafe_allow_html=True)
+
+
 project_root = Path(__file__).parent.parent
 model_path = project_root / "models" / "experiment_c_model.joblib"
 
@@ -378,6 +604,7 @@ if predict_button:
                 f"{rainfall_prediction:.4f} mm"
             )
 
+
         # --------------------------------
         # 12. Information
         # --------------------------------
@@ -407,3 +634,128 @@ if predict_button:
     except Exception as error:
 
         st.error(f"Prediction Error: {error}")
+
+        # --------------------------------
+# Project Team Information
+# --------------------------------
+
+st.markdown("---")
+
+st.markdown(
+    "<h2 style='text-align:center;'>Meet Our Project Team</h2>",
+    unsafe_allow_html=True
+)
+
+st.markdown(
+    "<p style='text-align:center;'>"
+    "The team behind Manikganj Weather Predictor"
+    "</p>",
+    unsafe_allow_html=True
+)
+
+team_members = [
+    {
+        "name": "Rayhan Khan",
+        "student_id": "0852320005101017",
+        "role": "Lead Developer",
+        "responsibility": (
+            "Application Development, ML Model Integration "
+            "& System Implementation"
+        ),
+        "photo": "rayhan.jpeg"
+    },
+    {
+        "name": "Md. Mizanur Rahman",
+        "student_id": "0852320005101019",
+        "role": "Research & Thesis Documentation Lead",
+        "responsibility": (
+            "Research Coordination, Literature Review "
+            "& Thesis Documentation"
+        ),
+        "photo": "mizanur.jpeg"
+    },
+    {
+        "name": "Md. Imran Khan",
+        "student_id": "0852320005101023",
+        "role": "Research Analyst",
+        "responsibility": (
+            "Dataset Analysis, Research Support "
+            "& Result Interpretation"
+        ),
+        "photo": "imran.jpeg"
+    }
+]
+
+team_columns = st.columns(3)
+
+team_photo_folder = project_root / "assets" / "team"
+
+for column, member in zip(team_columns, team_members):
+
+    with column:
+
+        photo_path = team_photo_folder / member["photo"]
+
+        
+        if photo_path.exists():
+            st.markdown(
+                """
+                <style>
+                .team-photo img {
+                    width: 150px;
+                    height: 150px;
+                    object-fit: cover;
+                    border-radius: 50%;
+                    border: 3px solid rgba(255,255,255,0.8);
+                    box-shadow: 0 5px 20px rgba(0,0,0,0.18);
+                }
+                </style>
+                """,
+                unsafe_allow_html=True
+            )
+
+            st.markdown(
+                f'<div class="team-photo">',
+                unsafe_allow_html=True
+            )
+            st.image(str(photo_path), width=150)
+            st.markdown("</div>", unsafe_allow_html=True)
+
+        else:
+            st.markdown("### Profile Photo")
+
+
+        st.markdown(f"**{member['name']}**")
+        st.caption(f"Student ID: {member['student_id']}")
+        st.markdown(f"**{member['role']}**")
+        st.write(member["responsibility"])
+
+
+# --------------------------------
+# University Information / Footer
+# --------------------------------
+
+st.markdown("---")
+
+st.markdown(
+    """
+    <div style="
+        text-align: center;
+        padding: 25px 10px;
+        border-radius: 16px;
+        background: rgba(128, 128, 128, 0.10);
+    ">
+        <h3>North Pacific International University of Bangladesh</h3>
+        <p>Department of Computer Science and Engineering</p>
+        <p>B.Sc. in Computer Science and Engineering</p>
+        <p>CSE 14th Batch</p>
+        <br>
+        <h4>Manikganj Weather Predictor</h4>
+        <p>Academic Thesis Project</p>
+        <p style="font-size:12px; opacity:0.7;">
+            Machine Learning Based Weather Prediction System
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
